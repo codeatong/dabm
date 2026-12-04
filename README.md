@@ -20,6 +20,8 @@ The datasets are available in the:
 [dataset release](https://github.com/codeatong/dabm/releases/tag/data-v1.0). \
 https://github.com/codeatong/dabm/dataset
 
+
+
 ### Dataset overview
 
 | Item | Value |
@@ -41,7 +43,8 @@ https://github.com/codeatong/dabm/dataset
 | `dabm/dtti_net.py` | Dual-topology temporal interaction and classification |
 | `requirements.txt` | Python dependencies and versions |
 
-## Running the code
+
+## Usage Instructions---Running the code
 
 Run the commands from the repository root.
 
@@ -133,3 +136,7 @@ and a corresponding csv file will be generated.
 `runs/seed_42/train_80_test_20_aug_12000_tta_3/` directory contains
 `final_model.pt`, `split_indices.npz`, and `test_predictions.csv`.
 -->
+
+## Reproducibility
+
+Use consistent data versions, feature configurations, and user ordering.
