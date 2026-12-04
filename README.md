@@ -16,8 +16,8 @@ to estimate each user's fraud probability.
 ## Dataset Information
 
 ### Data source and availability
-The datasets are available in the
-[dataset release](https://github.com/codeatong/dabm/releases/tag/data-v1.0).
+The datasets are available in the:
+[dataset release](https://github.com/codeatong/dabm/releases/tag/data-v1.0). \
 https://github.com/codeatong/dabm/dataset
 
 ### Dataset overview
