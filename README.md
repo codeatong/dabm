@@ -13,8 +13,33 @@ DTTI-Net adaptively combines patterns across consecutive hours and across days
 at the same hour, along with the discrepancy between the two representations,
 to estimate each user's fraud probability.
 
+## Dataset Information
+
+### Data source and availability
 The datasets are available in the
 [dataset release](https://github.com/codeatong/dabm/releases/tag/data-v1.0).
+https://github.com/codeatong/dabm/dataset
+
+### Dataset overview
+
+| Item | Value |
+|---|---|
+| Users | 6,106 |
+| Non-fraud users | 4,144 |
+| Fraud users | 1,962 |
+| Labels | 0 = non-fraud; 1 = fraud |
+| Observation period | August 1, 2019–March 31, 2020 |
+
+## Code Information
+
+| File | Description |
+|---|---|
+| `train_dabm_net.py` | Model training and evaluation |
+| `dabm/data_process.py` | Temporal tensor and metadata construction |
+| `dabm/dsff.py` | Normalization and Dual-Scale Feature Fusion |
+| `dabm/cbmc.py` | Temporal behavior matrix construction |
+| `dabm/dtti_net.py` | Dual-topology temporal interaction and classification |
+| `requirements.txt` | Python dependencies and versions |
 
 ## Running the code
 
@@ -31,8 +56,8 @@ python -m pip install -r requirements.txt
 ```
 
 ### 2. Prepare the data
-Use the dataset files in the `dataset/` directory and then run the code for data processing.
-If the dataset can notdownload, please contact the corresponding author for authorized access to the complete data. 
+Use the dataset files in the `dataset/` and data-v1.0 directory , then run the code for data processing.
+ 
 
 <!--Place `voc_merge_all.csv` (calls), `train_sms.csv` (SMS), and
 `all_feat_new.csv` (user features and labels) in `dataset/`.
@@ -46,7 +71,16 @@ python -m dabm.data_process \
 ```bash
 python -m dabm.data_process
 ```
+The command generates:
 
+- `calendar_temporal_tensor.npy`: raw aggregated temporal features
+  with shape `[N, 8, 24, 244]`.
+- `calendar_metadata.npz`: user identifiers, labels, global features,
+  feature names, and preprocessing metadata.
+
+If both files have already been generated using the same data and
+configuration, proceed directly to training. The tensor and metadata
+must preserve the same user ordering.
 If you already have both generated files in `dataset/`, go directly to training.
 
 ### 3. Train and evaluate
@@ -67,7 +101,28 @@ final checkpoint on the held-out test users automatically. -->
 python train_dabm_net.py \
   --protocol train80 \
   --epochs 500 \
-  --batch-size 16 
+  --batch-size 16 \
+  --learning-rate 1e-4 \
+  --weight-decay 1e-5 
+```
+The split is stratified by label. This example uses no training-set
+expansion and one test-time view per user.
+
+The `train80` protocol has no separate validation partition and uses
+the checkpoint from the predefined final epoch. Test metrics logged
+during training are not used by the script to select the checkpoint.
+
+Evaluation is performed automatically after training. The reported
+metrics include Accuracy, Precision, Recall, F1-score, and ROC-AUC.
+
+Use the configuration associated with the manuscript's final results
+when reproducing the reported experiments.
+
+To view all available arguments:
+
+```bash
+python train_dabm_net.py --help
+python -m dabm.data_process --help
 ```
 
 ### 4. View the results
